@@ -91,3 +91,24 @@ video {
   max-width: 100%;
   height: auto;
 }
+.tombol,
+button {
+  font: inherit;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--nila);
+  border-radius: 4px;
+  background: var(--kunyit);
+  color: var(--tinta);
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+}
+button[aria-pressed="true"] {
+  background: var(--nila);
+  color: #fff;
+}
+.filter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
