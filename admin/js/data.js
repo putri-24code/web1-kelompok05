@@ -59,9 +59,33 @@ function tampil() {
   $("#jumlah").textContent = `${hasil.length} pesanan ditemukan`;
   $("#notif").textContent = menunggu().length;
 }
+function toast(teks) {
+  $("#pesanToast").textContent = teks;
+  bootstrap.Toast.getOrCreateInstance($("#toast")).show();
+}
 ringkas();
 if ($("#isi")) {
+  let dipilih;
   $("#cari").addEventListener("input", tampil);
   $("#status").addEventListener("change", tampil);
+  $("#formTambah").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const [kode, nama, produk, qty] = ["#kode", "#pelanggan", "#produk", "#qty"].map((i) =>
+      $(i).value.trim(),
+    );
+    let galat = "";
+    if (!kode || !nama || !produk || !(Number.isInteger(+qty) && +qty > 0))
+      galat = "Lengkapi semua isian, jumlah minimal 1.";
+    else if (data.some((d) => d[0].toLowerCase() === kode.toLowerCase()))
+      galat = "Kode sudah dipakai. Gunakan kode lain.";
+    $("#galat").textContent = galat;
+    $("#galat").classList.toggle("d-none", !galat);
+    if (galat) return;
+    data.push([kode, nama, produk, +qty, "Menunggu"]);
+    e.target.reset();
+    tampil();
+    bootstrap.Modal.getInstance($("#tambah")).hide();
+    toast(`Pesanan ${kode} ditambahkan.`);
+  });
   tampil();
 }
