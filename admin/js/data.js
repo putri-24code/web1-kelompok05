@@ -87,5 +87,17 @@ if ($("#isi")) {
     bootstrap.Modal.getInstance($("#tambah")).hide();
     toast(`Pesanan ${kode} ditambahkan.`);
   });
+  $("#hapus").addEventListener("show.bs.modal", (e) => {
+    dipilih = e.relatedTarget.dataset.kode;
+    $("#tanya").textContent = `Hapus pesanan ${dipilih}?`;
+  });
+  $("#ya").addEventListener("click", () => {
+    data.splice(
+      data.findIndex((d) => d[0] === dipilih),
+      1,
+    );
+    tampil();
+    toast(`Pesanan ${dipilih} dihapus.`);
+  });
   tampil();
 }
