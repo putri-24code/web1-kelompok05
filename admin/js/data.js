@@ -37,4 +37,31 @@ function ringkas() {
     $("#antre").append(buat("li", `${d[0]}: ${d[1]}, ${d[2]}`, "list-group-item")),
   );
 }
+function tampil() {
+  const q = $("#cari").value.toLowerCase();
+  const s = $("#status").value;
+  const hasil = data.filter((d) => d.join(" ").toLowerCase().includes(q) && (!s || d[4] === s));
+  $("#isi").replaceChildren(
+    ...hasil.map((d) => {
+      const tr = document.createElement("tr");
+      d.slice(0, 4).forEach((v) => tr.append(buat("td", v)));
+      const st = buat("td");
+      st.append(buat("span", d[4], `badge text-bg-${warna[d[4]]}`));
+      const aksi = buat("td");
+      const tombol = buat("button", "Hapus", "btn btn-sm btn-outline-danger");
+      tombol.type = "button";
+      Object.assign(tombol.dataset, { bsToggle: "modal", bsTarget: "#hapus", kode: d[0] });
+      aksi.append(tombol);
+      tr.append(st, aksi);
+      return tr;
+    }),
+  );
+  $("#jumlah").textContent = `${hasil.length} pesanan ditemukan`;
+  $("#notif").textContent = menunggu().length;
+}
 ringkas();
+if ($("#isi")) {
+  $("#cari").addEventListener("input", tampil);
+  $("#status").addEventListener("change", tampil);
+  tampil();
+}
