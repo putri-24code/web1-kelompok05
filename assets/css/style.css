@@ -125,3 +125,13 @@ td {
   padding: 0.6rem;
   text-align: left;
 }
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 32rem;
+}
+input,
+textarea {
+  font: inherit;
+  padding: 0.6rem;
+}
