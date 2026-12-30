@@ -16,3 +16,31 @@ document.querySelectorAll("[data-filter]").forEach((tombol) => {
       .forEach((k) => (k.hidden = pilih !== "semua" && k.dataset.jenis !== pilih));
   });
 });
+// Validasi formulir
+
+// Validasi formulir
+const form = document.querySelector("#form");
+
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    // Periksa hanya kolom input dan textarea
+    const kolom = [...form.querySelectorAll("input, textarea")];
+
+    const salah = kolom.find(
+      (el) => !el.checkValidity() || !el.value.trim()
+    );
+
+    const hasil = document.querySelector("#hasil");
+
+    if (salah) {
+      hasil.textContent =
+        `Periksa isian "${salah.labels?.[0]?.textContent || salah.id}".`;
+      salah.focus();
+    } else {
+      window.location.href = "konfirmasi.html";
+    }
+  });
+}
+
