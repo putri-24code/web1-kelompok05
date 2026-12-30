@@ -135,3 +135,29 @@ textarea {
   font: inherit;
   padding: 0.6rem;
 }
+footer {
+  background: var(--nila);
+  padding: 1.5rem 5%;
+}
+/* Responsif */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  #menu {
+    display: block;
+  }
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+  }
+  nav.buka {
+    display: flex;
+  }
+}
