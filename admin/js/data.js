@@ -11,3 +11,30 @@ const data = [
 ];
 const warna = { Menunggu: "warning", Diproses: "info", Dikirim: "primary", Selesai: "success" };
 const $ = (s) => document.querySelector(s);
+// Membuat elemen dengan teks yang aman (textContent)
+function buat(tag, teks = "", kelas = "") {
+  const el = document.createElement(tag);
+  el.textContent = teks;
+  el.className = kelas;
+  return el;
+}
+const menunggu = () => data.filter((d) => d[4] === "Menunggu");
+function ringkas() {
+  $("#notif").textContent = menunggu().length;
+  if (!$("#statistik")) return;
+  [
+    ["Total pesanan", data.length],
+    ["Menunggu", menunggu().length],
+    ["Lembar dipesan", data.reduce((n, d) => n + d[3], 0)],
+  ].forEach(([judul, nilai]) => {
+    const kolom = buat("div", "", "col");
+    const kartu = buat("div", "", "card h-100 card-body");
+    kartu.append(buat("h2", judul, "h6"), buat("p", nilai, "display-6 mb-0"));
+    kolom.append(kartu);
+    $("#statistik").append(kolom);
+  });
+  menunggu().forEach((d) =>
+    $("#antre").append(buat("li", `${d[0]}: ${d[1]}, ${d[2]}`, "list-group-item")),
+  );
+}
+ringkas();
