@@ -22,3 +22,36 @@ h2,
   line-height: 1.2;
 }
 /* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 5%;
+  background: var(--nila);
+}
+header a,
+footer,
+footer a {
+  color: #fff;
+}
+.merek {
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+[aria-current] {
+  color: var(--kunyit);
+  font-weight: 700;
+}
+#menu {
+  display: none;
+}
+/* Isi */
