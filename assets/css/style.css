@@ -1,0 +1,24 @@
+:root {
+  --nila: #1f3a68;
+  --kunyit: #f2c14e;
+  --kertas: #fbfcfe;
+  --tinta: #1b2130;
+  --judul: Georgia, serif;
+  --isi: system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 1rem/1.65 var(--isi);
+  color: var(--tinta);
+  background: var(--kertas);
+}
+h1,
+h2,
+.merek {
+  font-family: var(--judul);
+  line-height: 1.2;
+}
+/* Header */
