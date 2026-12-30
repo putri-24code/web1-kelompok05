@@ -25,6 +25,17 @@
     <!-- Bagian main -->
     <main>
       <h1>Kontak dan pemesanan</h1>
+      <section>
+        <h2>Formulir pesanan</h2>
+        <p>Ini tampilan saja, data tidak dikirim ke mana pun.</p>
+        <form id="form" novalidate>
+          <label for="nama">Nama</label><input id="nama" required autocomplete="name" />
+          <label for="email">Email</label
+          ><input id="email" type="email" required autocomplete="email" />
+          <label for="telp">Telepon</label
+          ><input id="telp" type="tel" required pattern="[0-9]{10,13}" />
+        </form>
+      </section>
     </main>
     <!-- Bagian footer -->
     <footer>
