@@ -55,3 +55,23 @@ nav {
   display: none;
 }
 /* Isi */
+main {
+  max-width: 70rem;
+  margin: auto;
+  padding: 1.5rem 5% 3rem;
+}
+section {
+  margin-block: 2.5rem;
+}
+.hero {
+  padding: 4rem 1.5rem;
+  color: #fff;
+  background:
+    linear-gradient(#1f3a68d9, #1f3a68d9),
+    url(../img/gigi-haruan.webp) center/cover;
+  border-bottom: 10px dashed var(--kunyit);
+}
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  max-width: 16ch;
+}
