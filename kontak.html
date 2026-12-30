@@ -34,6 +34,11 @@
           ><input id="email" type="email" required autocomplete="email" />
           <label for="telp">Telepon</label
           ><input id="telp" type="tel" required pattern="[0-9]{10,13}" />
+          <label for="tgl">Tanggal dibutuhkan</label><input id="tgl" type="date" required />
+          <label for="pesan">Motif dan jumlah</label
+          ><textarea id="pesan" rows="4" required></textarea>
+          <button class="tombol">Kirim pesanan</button>
+          <p id="hasil" role="status"></p>
         </form>
       </section>
     </main>
