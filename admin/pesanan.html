@@ -139,6 +139,52 @@
               <tbody id="isi"></tbody>
             </table>
           </div>
+          <div
+            class="modal fade"
+            id="tambah"
+            tabindex="-1"
+            aria-labelledby="tambahJ"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title h5" id="tambahJ">Tambah pesanan</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <div class="alert alert-danger d-none" role="alert" id="galat"></div>
+                  <form id="formTambah" novalidate>
+                    <label class="form-label" for="kode">Kode (contoh PS-009)</label
+                    ><input class="form-control mb-2" id="kode" required /><label
+                      class="form-label"
+                      for="pelanggan"
+                      >Pelanggan</label
+                    ><input class="form-control mb-2" id="pelanggan" required /><label
+                      class="form-label"
+                      for="produk"
+                      >Produk</label
+                    ><input class="form-control mb-2" id="produk" required /><label
+                      class="form-label"
+                      for="qty"
+                      >Jumlah</label
+                    ><input
+                      class="form-control mb-2"
+                      id="qty"
+                      required
+                      type="number"
+                      min="1"
+                    /><button class="btn btn-primary">Simpan</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
         </main>
       </div>
     </div>
